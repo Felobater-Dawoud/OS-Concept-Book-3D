@@ -1,113 +1,100 @@
-# OS-Concept-Book-3D
+# OS-Concept-Book-3D (OS Lab 3D)
 
-<p align="left">
-  <img src="https://img.shields.io/badge/React-18-141414?style=flat-square&logo=react&logoColor=61DAFB" alt="React 18" />
-  <img src="https://img.shields.io/badge/TypeScript-5.6-141414?style=flat-square&logo=typescript&logoColor=3178C6" alt="TypeScript" />
-  <img src="https://img.shields.io/badge/Vite-5-141414?style=flat-square&logo=vite&logoColor=646CFF" alt="Vite" />
-  <img src="https://img.shields.io/badge/Tailwind_CSS-3.4-141414?style=flat-square&logo=tailwindcss&logoColor=38BDF8" alt="Tailwind CSS" />
-  <img src="https://img.shields.io/badge/Three.js_%2F_R3F-Studio_3D-141414?style=flat-square&logo=threedotjs&logoColor=FAFAFA" alt="Three.js / React Three Fiber" />
-  <img src="https://img.shields.io/badge/Framer_Motion-11-141414?style=flat-square&logo=framer&logoColor=FAFAFA" alt="Framer Motion" />
-  <img src="https://img.shields.io/badge/Vitest-40_Tests_Passing-141414?style=flat-square&logo=vitest&logoColor=4ADE80" alt="Vitest" />
-</p>
+Interactive 3D Operating Systems hardware and algorithm workbench built with React, TypeScript, and React Three Fiber, translating textbook kernel theory into deterministic, step-by-step 3D hardware visualization.
 
-An interactive, precision-engineered **3D Operating Systems hardware & algorithm workbench** (**OS Lab 3D**) built with React, TypeScript, and React Three Fiber. Designed to bridge textbook operating systems theory with real-time 3D hardware visualization and deterministic step-by-step execution.
+- **Live Application:** [os-concept-book-3d.vercel.app](https://os-concept-book-3d.vercel.app)
+- **Repository:** [Felobater-Dawoud/OS-Concept-Book-3D](https://github.com/Felobater-Dawoud/OS-Concept-Book-3D)
 
-### Live Demo
+### Technology Stack
 
-> **Live Application:** [https://os-concept-book-3d.vercel.app](https://os-concept-book-3d.vercel.app)
+| Layer | Technologies | Role |
+| --- | --- | --- |
+| Application Shell | React 18, TypeScript 5.6, Vite 5 | Split-screen workbench, strict static typing, Rollup manual chunk splitting (`three`, `r3f`, `motion`, `icons`) |
+| 3D Hardware Engine | Three.js 0.169, React Three Fiber (`@react-three/fiber`, `@react-three/drei`), `@react-three/postprocessing` | Studio-lit 3D CPU Execution Die, physical RAM glass rack, TLB/Page Table bus traces, N8AO and contact shadows |
+| State & Motion | Zustand 4.5, Framer Motion 11, Tailwind CSS 3.4, Lucide React | Decoupled simulation stores (`cpuStore`, `contiguousStore`, `segStore`, `pagingStore`, `uiStore`), playback loop, segmented controls |
+| Verification & Hosting | Vitest 2.1, Vercel (`vercel.json`) | Deterministic algorithm test suite (`34` test cases / `86` assertions) and SPA production deployment |
 
 ---
 
-## Reference Textbook
+## 1. Overview & Problem Solved
 
-All scheduling policies, memory allocation strategies, address-translation pipelines, tie-breaking rules, and built-in textbook presets in this simulator are modeled directly on:
+Operating systems concepts such as preemptive CPU scheduling, external memory fragmentation, segment bounds checking, and associative TLB address translation are typically taught through static textbook diagrams. Students and engineers often struggle to connect discrete tick-level state transitions with the underlying hardware pipelines.
+
+`OS-Concept-Book-3D` solves this by pairing a **pure, framework-free TypeScript simulation engine** (`src/algorithms/`) with a synchronized **split-screen workbench**: a studio-lit 3D hardware viewport on the left (`55%`) and live telemetry, scrubbable timelines, and parameter controls on the right (`45%`).
+
+### Reference Textbook
+
+All scheduling policies, memory allocation strategies, address-translation pipelines, tie-breaking rules, and built-in presets are modeled directly on:
 
 > **Abraham Silberschatz, Peter Baer Galvin, and Greg Gagne**  
-> ***Operating System Concepts*, Tenth Edition**  
-> John Wiley & Sons (Wiley)
-
-This project is an independent educational visualization companion inspired by the concepts and exercises in the 10th Edition.
+> *Operating System Concepts*, Tenth Edition — John Wiley & Sons (Wiley)
 
 ---
 
-## Implemented Modules & Algorithms
+## 2. Application Preview
 
-All core OS algorithms are isolated in pure, deterministic, unit-tested TypeScript modules (`src/algorithms/cpu/` and `src/algorithms/memory/`) separate from the 3D scene and React UI.
+### CPU Scheduling Workbench (Chapter 5)
 
-### 1. CPU Scheduling (`Chapter 5`)
-- **Algorithms:**
-  - **FCFS** — First-Come, First-Served (Non-Preemptive)
-  - **SJF** — Shortest-Job-First (Non-Preemptive)
-  - **SRTF** — Shortest-Remaining-Time-First (Preemptive)
-  - **Priority Scheduling** — Toggleable Preemptive & Non-Preemptive (`lower number = higher priority`)
-  - **Round Robin (RR)** — Adjustable time quantum `q`
-  - **Multilevel Feedback Queue (MLFQ)** — 3-tier queue architecture (`Q0`: RR `q=8` → `Q1`: RR `q=16` → `Q2`: FCFS)
-- **Interactive 3D & 2D Features:**
-  - Studio-lit 3D motherboard with frosted Ready Queue rails (or 3 MLFQ tiers), a machined Silicon CPU Core socket with live burst & quantum progress rings, and a Completed Bay.
-  - Process Queue editor (add, edit, delete, randomize, and 8 textbook presets including Silberschatz convoy, SJF, SRTF, Priority, RR, idle gaps, and tie-breaking cases).
-  - Scrubbable **Live Gantt Chart** and real-time per-process & average metrics (**Completion Time, Turnaround Time, Waiting Time, Response Time, Context Switches, CPU Utilization**).
-  - Global transport bar: **Run/Pause (`Space`), Step Back (`←`), Next Tick (`→`), Reset (`R`)**, and simulation speed rate slider.
+![OS Lab 3D CPU Scheduling view showing the 3D CPU Execution Die with process P2 running on the silicon core, live SRTF Gantt timeline, and performance metrics table](docs/screenshots/cpu-scheduling.png)
 
-### 2. Main Memory Management (`Chapter 9`)
-- **Contiguous Allocation:**
-  - **First-Fit**, **Best-Fit**, and **Worst-Fit** across both **Variable (Dynamic Splitting)** and **Fixed Partition** modes.
-  - Interactive 3D modular RAM rack with animated allocation sliding, hole splitting, on-demand process release & coalescing, Waiting Bay, **Internal/External Fragmentation** telemetry, and animated **Memory Compaction**.
-- **Segmentation:**
-  - Editable **Segment Table** (`Segment #`, `Label`, `Limit`, `Base`) with overlap validation.
-  - Logical address `<s, d>` translation animating the MMU hardware bounds check (`d < limit`): highlights the exact physical address `PA = Base + d` in the 3D RAM tower, or triggers a crimson **Trap: Addressing Error** alert when out of bounds.
-- **Paging & TLB:**
-  - 3D **Associative LRU TLB Cache**, **Page Table**, and **Physical RAM Frame Rack** with orthogonal hardware bus traces.
-  - Step-by-step translation for `(p, d)` or flat logical addresses showing **TLB Hit**, **TLB Miss → Page Table fallback**, and demand-paging **Page Faults** drawing from the **Free-Frame List**.
-  - Interactive **Effective Access Time (EAT)** calculator with sliders for TLB Hit Ratio (`α`), Memory Access Time (`MAT`), and TLB Lookup Time (`ε`), plus one-click sync with the session's observed hit ratio.
+- **3D Hardware Scene:** Studio-lit motherboard housing frosted Ready Queue rails (or 3-tier MLFQ lanes), a machined Silicon CPU Core socket with live burst and quantum progress rings, and a Completed Bay.
+- **2D Telemetry Workbench:** Scheduling policy selector, scrubbable Live Gantt Timeline (`t = 4 / 26`), per-process and aggregate metrics table (AT, BT, CT, TAT, WT, RT, Context Switches, CPU Utilization), and an editable Process Queue with 8 textbook presets.
+
+### Main Memory Management Workbench (Chapter 9)
+
+![OS Lab 3D Main Memory view showing the 3D Physical RAM rack with allocated blocks P1 and P2, dynamic hole splitting, and fragmentation telemetry](docs/screenshots/main-memory.png)
+
+- **3D Physical RAM Rack:** Glass-framed 1,700 KB physical memory rack rendering live block placement, dynamic hole splitting (`600 KB -> 417 KB + 183 KB free`), on-demand block release and coalescing, and animated Memory Compaction.
+- **Subsystem Switching:** Instant switching between **Contiguous Allocation**, **Segmentation**, and **Paging & TLB** with synchronized 3D scenes and live fragmentation or address-translation diagnostics.
 
 ---
 
-## Active Development & Roadmap
+## 3. Key Features & Technical Deep Dive
 
-> **Status: Active Continuous Development**  
-> `OS-Concept-Book-3D` is actively being expanded chapter by chapter to become a complete interactive 3D companion covering the core hardware and kernel subsystems of *Operating System Concepts (10th Edition)*.
+All kernel logic is strictly isolated from React and Three.js inside pure TypeScript modules under `src/algorithms/`, enabling deterministic replay, scrubbing, and fast headless unit testing.
+
+### Chapter 5 — CPU Scheduling (`src/algorithms/cpu/`)
+
+| Policy | Preemption | Implementation Highlights |
+| --- | --- | --- |
+| **FCFS** (`fcfs.ts`) | Non-preemptive | Arrival-ordered FIFO dispatch; demonstrates the textbook convoy effect |
+| **SJF** (`sjf.ts`) | Non-preemptive | Selects minimum burst time among arrived processes with deterministic PID tie-breaking |
+| **SRTF** (`srtf.ts`) | Preemptive | Re-evaluates remaining burst time at every tick and preempts immediately on shorter arrivals |
+| **Priority** (`priority.ts`) | Toggleable | Supports both preemptive and non-preemptive priority scheduling (`lower integer = higher priority`) |
+| **Round Robin** (`roundRobin.ts`) | Preemptive (quantum `q`) | Configurable time quantum slider with cyclic ready-queue rotation and context-switch accounting |
+| **MLFQ** (`mlfq.ts`) | Preemptive (3-tier) | Multi-level feedback queues (`Q0`: RR `q=8` -> `Q1`: RR `q=16` -> `Q2`: FCFS) with quantum demotion and higher-tier preemption |
+
+- **Built-in Textbook Presets (`presets.ts`):** 8 curated scenarios — *Textbook mix (staggered arrivals)*, *FCFS convoy effect*, *SJF classic*, *Priority classic*, *Round Robin (q = 4)*, *MLFQ demotion & preemption*, *CPU idle gaps*, and *Tie-breaking (same arrival & burst)*.
+- **Global Transport Controls (`TopNav.tsx`, `usePlaybackLoop.ts`):** Play/Pause (`Space`), Step Back (`←`), Next Tick (`→`), Reset (`R`), and continuous speed rate scaling (`0.25x` to `6x`).
+
+### Chapter 9 — Main Memory Management (`src/algorithms/memory/`)
+
+- **Contiguous Allocation (`contiguous.ts`):** Implements **First-Fit**, **Best-Fit**, and **Worst-Fit** across both **Variable (Dynamic Splitting)** and **Fixed Partition** modes, tracking Utilization, Free Space, Largest Hole, Internal/External Fragmentation, and Fragmentation Index, with one-click block release, adjacent hole coalescing, and Memory Compaction.
+- **Segmentation (`segmentation.ts`):** Editable Segment Table (`Segment #`, `Label`, `Limit`, `Base`) with overlap validation. Logical `<s, d>` translation animates the MMU hardware bounds check (`d < limit`), highlighting `PA = Base + d` in the 3D RAM tower or raising a `Trap: Addressing Error` alert on bounds violation.
+- **Paging & TLB (`paging.ts`):** Synchronized 3D Associative LRU TLB Cache, Page Table, and Physical RAM Frame Rack. Visualizes **TLB Hit**, **TLB Miss -> Page Table fallback**, and demand-paging **Page Faults** allocating from the Free-Frame List, paired with an interactive **Effective Access Time (EAT)** calculator (`alpha`, `MAT`, `epsilon`) with live session hit-ratio sync.
+
+### Unit Test Verification (`src/algorithms/__tests__/`)
+
+- `cpu.test.ts`: **17 test cases (46 assertions)** verifying FCFS, SJF, SRTF, Priority, Round Robin, MLFQ, and simulation engine invariants.
+- `memory.test.ts`: **17 test cases (40 assertions)** verifying textbook contiguous allocation exercises, segmentation bounds trapping, and paging/TLB translation behavior.
+
+---
+
+## 4. Active Development Roadmap
+
+`OS-Concept-Book-3D` is actively expanded chapter by chapter to cover the core subsystems of *Operating System Concepts (10th Edition)*:
 
 - [x] **Chapter 5 — CPU Scheduling:** FCFS, SJF, SRTF, Priority, Round Robin, MLFQ, Live Gantt Chart & Metrics
 - [x] **Chapter 9 — Main Memory:** Contiguous Allocation (First/Best/Worst-Fit & Compaction), Segmentation, Paging & TLB, EAT Calculator
-- [ ] **Chapter 10 — Virtual Memory & Page Replacement:** Demand Paging, FIFO, Optimal, LRU, Second-Chance/Clock, Frame Allocation & Thrashing / Working-Set visualizers
-- [ ] **Chapters 6 & 7 — Process Synchronization:** Critical-Section hardware locks, Mutexes, Semaphores, Producer-Consumer, Readers-Writers, and Dining Philosophers
-- [ ] **Chapter 8 — Deadlocks:** Interactive Resource-Allocation Graphs (RAG), Cycle Detection, and Banker's Algorithm safety & request verifier
-- [ ] **Chapter 11 — Mass-Storage & Disk Scheduling:** 3D platter/head simulator for FCFS, SSTF, SCAN, C-SCAN, LOOK, and C-LOOK
-- [ ] **Chapters 13 & 14 — File-System Implementation:** Contiguous, Linked (FAT), and Indexed (Unix Inode) block allocation visualizers
+- [ ] **Chapter 10 — Virtual Memory & Page Replacement:** Demand Paging, FIFO, Optimal, LRU, Second-Chance/Clock, Frame Allocation & Thrashing / Working-Set
+- [ ] **Chapters 6 & 7 — Process Synchronization:** Hardware Locks, Mutexes, Semaphores, Producer-Consumer, Readers-Writers, Dining Philosophers
+- [ ] **Chapter 8 — Deadlocks:** Resource-Allocation Graphs (RAG), Cycle Detection, Banker's Algorithm safety & request verifier
+- [ ] **Chapter 11 — Mass-Storage & Disk Scheduling:** 3D platter/head simulator for FCFS, SSTF, SCAN, C-SCAN, LOOK, C-LOOK
+- [ ] **Chapters 13 & 14 — File-System Implementation:** Contiguous, Linked (FAT), and Indexed (Unix Inode) block allocation
 
 ---
 
-## Local Setup
-
-### Prerequisites
-- Node.js `>= 18` and `npm`
-
-### Installation & Commands
-
-```bash
-# 1. Clone the repository
-git clone https://github.com/Felobater-Dawoud/OS-Concept-Book-3D.git
-cd OS-Concept-Book-3D
-
-# 2. Install dependencies
-npm install
-
-# 3. Start the development server
-npm run dev
-
-# 4. Run algorithm unit tests (40 Vitest assertions)
-npm test
-
-# 5. Type-check and build for production
-npm run build
-
-# 6. Preview the production bundle locally
-npm run preview
-```
-
----
-
-## Project Structure
+## 5. Repository Structure
 
 ```text
 OS-Concept-Book-3D/
@@ -115,31 +102,64 @@ OS-Concept-Book-3D/
 ├── package.json
 ├── tailwind.config.js
 ├── tsconfig.json
-├── vercel.json                       # SPA rewrite configuration for Vercel
-├── vite.config.ts                    # Vite + Vitest config & chunk splitting
+├── vercel.json                       # Production SPA rewrite configuration
+├── vite.config.ts                    # Vite + Vitest config and manual Rollup chunks
+├── docs/
+│   └── screenshots/                  # 1440x900 live workbench screenshots
+│       ├── cpu-scheduling.png
+│       └── main-memory.png
 ├── public/
 │   └── favicon.svg
 └── src/
-    ├── App.tsx                       # Split-screen workbench shell
+    ├── App.tsx                       # 55%/45% split-screen workbench shell
     ├── main.tsx
-    ├── index.css                     # Monochrome Geist/Linear design tokens
-    ├── algorithms/                   # Pure, framework-free OS logic
-    │   ├── cpu/                      # engine, fcfs, sjf, srtf, priority, roundRobin, mlfq, presets
+    ├── index.css                     # Monochrome design tokens and scrollbars
+    ├── algorithms/                   # Pure, deterministic OS simulation engine
+    │   ├── cpu/                      # engine, fcfs, sjf, srtf, priority, roundRobin, mlfq, presets, types
     │   ├── memory/                   # contiguous, segmentation, paging
-    │   └── __tests__/                # cpu.test.ts & memory.test.ts (Vitest)
+    │   └── __tests__/                # cpu.test.ts & memory.test.ts (34 Vitest cases)
     ├── store/                        # Zustand state & playback controller
-    ├── hooks/                        # Playback loop & keyboard shortcuts
-    ├── lib/                          # Anodized palette & formatting utilities
+    ├── hooks/                        # usePlaybackLoop & keyboard bindings
+    ├── lib/                          # Anodized color palette & formatting helpers
     └── components/
         ├── layout/                   # TopNav & global simulation transport bar
         ├── ui/                       # Framer Motion SegmentedControl
-        ├── scene/                    # Studio Viewport3D (N8AO, ContactShadows, CameraRig)
+        ├── scene/                    # Viewport3D, CameraRig, SceneErrorBoundary
         ├── cpu/                      # CpuScene, CpuDashboard, GanttChart, MetricsTable
         └── memory/                   # Contiguous, Segmentation & Paging 3D scenes & panels
 ```
 
 ---
 
+## 6. Local Setup & Usage
+
+### Prerequisites
+
+- Node.js `>= 18` and `npm`
+
+### Install, Test, and Run
+
+```bash
+git clone https://github.com/Felobater-Dawoud/OS-Concept-Book-3D.git
+cd OS-Concept-Book-3D
+
+npm install
+
+# Start the development server
+npm run dev
+
+# Run the algorithm unit test suite (34 Vitest cases)
+npm test
+
+# Type-check and compile the production bundle
+npm run build
+
+# Preview the production bundle locally
+npm run preview
+```
+
+---
+
 ## License
 
-Built for educational and systems-visualization purposes. Feel free to fork, explore, and contribute.
+Built for educational and operating-systems visualization purposes.
