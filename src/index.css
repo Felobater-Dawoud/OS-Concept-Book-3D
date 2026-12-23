@@ -1,0 +1,129 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    @apply bg-[#0A0A0A] font-sans text-[#FAFAFA] antialiased;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+  input[type='number']::-webkit-inner-spin-button,
+  input[type='number']::-webkit-outer-spin-button {
+    opacity: 0.35;
+  }
+  ::selection {
+    background: rgba(250, 250, 250, 0.18);
+    color: #fafafa;
+  }
+}
+
+@layer components {
+  /* Precision section container separated by clean horizontal hairlines */
+  .workbench-section {
+    @apply border-b border-white/[0.08] px-6 py-5 last:border-b-0;
+  }
+  .section-heading {
+    @apply flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.12em] text-[#71717A];
+  }
+
+  /* Monochrome elevated surface (used sparingly for grouped inputs/traces) */
+  .surface {
+    @apply rounded-lg border border-white/[0.08] bg-[#141414];
+  }
+
+  /* shadcn/Geist style monochrome buttons */
+  .btn {
+    @apply inline-flex h-8 items-center justify-center gap-1.5 rounded-md border border-white/[0.1] bg-[#141414] px-3 text-xs font-medium text-[#FAFAFA] transition-colors hover:border-white/[0.2] hover:bg-[#1C1C1C] active:bg-[#242424] disabled:pointer-events-none disabled:opacity-35;
+  }
+  .btn-primary {
+    @apply border-[#FAFAFA] bg-[#FAFAFA] text-[#0A0A0A] hover:border-[#E4E4E7] hover:bg-[#E4E4E7] active:bg-[#D4D4D8];
+  }
+  .btn-ghost {
+    @apply inline-flex h-8 items-center justify-center gap-1.5 rounded-md border border-transparent bg-transparent px-2.5 text-xs font-medium text-[#A1A1AA] transition-colors hover:bg-white/[0.06] hover:text-[#FAFAFA] disabled:pointer-events-none disabled:opacity-35;
+  }
+  .btn-danger {
+    @apply hover:border-red-500/35 hover:bg-red-500/10 hover:text-red-300;
+  }
+  .btn-icon {
+    @apply inline-flex h-7 w-7 items-center justify-center rounded-md border border-transparent text-[#A1A1AA] transition-colors hover:bg-white/[0.07] hover:text-[#FAFAFA] disabled:pointer-events-none disabled:opacity-30;
+  }
+
+  /* Inputs & Selects */
+  .input {
+    @apply h-8 w-full rounded-md border border-white/[0.1] bg-[#0F0F0F] px-2.5 font-mono text-xs tabular-nums text-[#FAFAFA] outline-none transition-colors placeholder:text-[#52525B] focus:border-white/[0.35] focus:bg-[#141414];
+  }
+  .input-error {
+    @apply border-red-500/60 focus:border-red-400;
+  }
+  .field-label {
+    @apply mb-1.5 block text-[11px] font-medium text-[#71717A];
+  }
+
+  /* Precision Data Table */
+  .table-os {
+    @apply w-full border-collapse text-xs;
+  }
+  .table-os th {
+    @apply border-b border-white/[0.08] px-2.5 py-2 text-left text-[10px] font-medium uppercase tracking-[0.1em] text-[#71717A];
+  }
+  .table-os td {
+    @apply border-b border-white/[0.05] px-2.5 py-2 font-mono tabular-nums text-[#E4E4E7];
+  }
+
+  /* Minimal Badge / Chip */
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-md border border-white/[0.09] bg-[#141414] px-2 py-0.5 font-mono text-[11px] font-medium tabular-nums text-[#FAFAFA];
+  }
+
+  /* Minimal monochrome range slider */
+  .range {
+    @apply h-1 w-full cursor-pointer appearance-none rounded-full bg-white/[0.12] outline-none;
+  }
+  .range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 12px;
+    width: 12px;
+    border-radius: 9999px;
+    background: #fafafa;
+    border: 1px solid rgba(0, 0, 0, 0.4);
+    transition: transform 120ms ease;
+  }
+  .range::-webkit-slider-thumb:hover {
+    transform: scale(1.15);
+  }
+  .range::-moz-range-thumb {
+    height: 12px;
+    width: 12px;
+    border-radius: 9999px;
+    background: #fafafa;
+    border: 1px solid rgba(0, 0, 0, 0.4);
+  }
+
+  /* Custom thin monochrome scrollbar */
+  .scroll-thin {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.14) transparent;
+  }
+  .scroll-thin::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  .scroll-thin::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.14);
+    border-radius: 9999px;
+  }
+  .scroll-thin::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.24);
+  }
+}
+
+/* Hover-only 3D tooltip (monochrome Geist popover) */
+.tooltip3d {
+  @apply pointer-events-none select-none whitespace-nowrap rounded-md border border-white/[0.14] bg-[#0A0A0A]/95 px-2.5 py-1.5 font-mono text-[11px] tabular-nums text-[#FAFAFA] shadow-lg backdrop-blur-md;
+}
