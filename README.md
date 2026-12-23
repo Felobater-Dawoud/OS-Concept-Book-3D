@@ -14,7 +14,7 @@ An interactive, precision-engineered **3D Operating Systems hardware & algorithm
 
 ### Live Demo
 
-> **Live Application:** _Deployment pending — Vercel production URL will be linked here immediately after deployment._
+> **Live Application:** [https://os-concept-book-3d.vercel.app](https://os-concept-book-3d.vercel.app)
 
 ---
 
